@@ -1,0 +1,54 @@
+{
+  "name": "retry",
+  "mode": "offline-scripted",
+  "events": [
+    {
+      "time": "2026-12-26T12:00:47.391+00:00",
+      "event": "user",
+      "content": "Guardrail check"
+    },
+    {
+      "time": "2026-12-26T12:00:47.394+00:00",
+      "event": "transient_error",
+      "attempt": 1,
+      "error": "InternalServerError",
+      "latency_ms": 3
+    },
+    {
+      "time": "2026-12-26T12:00:47.394+00:00",
+      "event": "retry",
+      "next_attempt": 2,
+      "backoff_s": 0.1
+    },
+    {
+      "time": "2026-12-26T12:00:47.497+00:00",
+      "event": "transient_error",
+      "attempt": 2,
+      "error": "RateLimitError",
+      "latency_ms": 3
+    },
+    {
+      "time": "2026-12-26T12:00:47.497+00:00",
+      "event": "retry",
+      "next_attempt": 3,
+      "backoff_s": 0.2
+    },
+    {
+      "time": "2026-12-26T12:00:47.701+00:00",
+      "event": "model_call",
+      "attempt": 3,
+      "model": "stand-in",
+      "latency_ms": 3,
+      "input_tokens": 50,
+      "output_tokens": 10,
+      "finish_reason": "stop",
+      "tool_calls": []
+    },
+    {
+      "time": "2026-12-26T12:00:47.701+00:00",
+      "event": "final_answer",
+      "hop": 1,
+      "content": "Recovered after retries."
+    }
+  ]
+}

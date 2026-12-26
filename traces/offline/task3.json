@@ -1,0 +1,89 @@
+{
+  "name": "task3",
+  "mode": "offline-scripted",
+  "events": [
+    {
+      "time": "2026-12-26T12:00:44.063+00:00",
+      "event": "user",
+      "content": "At the same time: weather in Delhi (c), weather in Mumbai (f), and 12 times 8."
+    },
+    {
+      "time": "2026-12-26T12:00:44.066+00:00",
+      "event": "model_call",
+      "attempt": 1,
+      "model": "stand-in",
+      "latency_ms": 2,
+      "input_tokens": 50,
+      "output_tokens": 10,
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        "get_weather",
+        "get_weather",
+        "calculate"
+      ]
+    },
+    {
+      "time": "2026-12-26T12:00:44.066+00:00",
+      "event": "tool_call",
+      "id": "call_0",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Delhi\",\"unit\":\"c\"}",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "city": "Delhi",
+          "temperature": 19,
+          "unit": "c"
+        }
+      },
+      "latency_ms": 0.12
+    },
+    {
+      "time": "2026-12-26T12:00:44.066+00:00",
+      "event": "tool_call",
+      "id": "call_2",
+      "name": "calculate",
+      "arguments": "{\"operation\":\"multiply\",\"a\":12,\"b\":8}",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "result": 96
+        }
+      },
+      "latency_ms": 0.08
+    },
+    {
+      "time": "2026-12-26T12:00:44.067+00:00",
+      "event": "tool_call",
+      "id": "call_1",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Mumbai\",\"unit\":\"f\"}",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "city": "Mumbai",
+          "temperature": 84.2,
+          "unit": "f"
+        }
+      },
+      "latency_ms": 0.05
+    },
+    {
+      "time": "2026-12-26T12:00:44.069+00:00",
+      "event": "model_call",
+      "attempt": 1,
+      "model": "stand-in",
+      "latency_ms": 2,
+      "input_tokens": 50,
+      "output_tokens": 10,
+      "finish_reason": "stop",
+      "tool_calls": []
+    },
+    {
+      "time": "2026-12-26T12:00:44.069+00:00",
+      "event": "final_answer",
+      "hop": 2,
+      "content": "Delhi 19 C, Mumbai 84.2 F, 12 x 8 = 96."
+    }
+  ]
+}

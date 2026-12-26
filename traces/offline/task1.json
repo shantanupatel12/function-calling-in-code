@@ -1,0 +1,57 @@
+{
+  "name": "task1",
+  "mode": "offline-scripted",
+  "events": [
+    {
+      "time": "2026-12-26T12:00:43.025+00:00",
+      "event": "user",
+      "content": "What is the weather in Bhopal in celsius?"
+    },
+    {
+      "time": "2026-12-26T12:00:43.048+00:00",
+      "event": "model_call",
+      "attempt": 1,
+      "model": "stand-in",
+      "latency_ms": 23,
+      "input_tokens": 50,
+      "output_tokens": 10,
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        "get_weather"
+      ]
+    },
+    {
+      "time": "2026-12-26T12:00:43.050+00:00",
+      "event": "tool_call",
+      "id": "call_0",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Bhopal\",\"unit\":\"c\"}",
+      "outcome": {
+        "ok": true,
+        "result": {
+          "city": "Bhopal",
+          "temperature": 24,
+          "unit": "c"
+        }
+      },
+      "latency_ms": 0.2
+    },
+    {
+      "time": "2026-12-26T12:00:43.053+00:00",
+      "event": "model_call",
+      "attempt": 1,
+      "model": "stand-in",
+      "latency_ms": 2,
+      "input_tokens": 50,
+      "output_tokens": 10,
+      "finish_reason": "stop",
+      "tool_calls": []
+    },
+    {
+      "time": "2026-12-26T12:00:43.053+00:00",
+      "event": "final_answer",
+      "hop": 2,
+      "content": "Bhopal is 24 C (sample data)."
+    }
+  ]
+}

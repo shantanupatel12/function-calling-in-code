@@ -1,0 +1,85 @@
+user {"content": "What is the weather in Bhopal in celsius?"}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 23, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["get_weather"]}
+tool_call {"id": "call_0", "name": "get_weather", "arguments": "{\"city\":\"Bhopal\",\"unit\":\"c\"}", "outcome": {"ok": true, "result": {"city": "Bhopal", "temperature": 24, "unit": "c"}}, "latency_ms": 0.2}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "stop", "tool_calls": []}
+final_answer {"hop": 2, "content": "Bhopal is 24 C (sample data)."}
+
+[task1] ANSWER: Bhopal is 24 C (sample data).
+[task1] trace: traces/offline/task1.json
+
+user {"content": "Check order A100, then multiply its number of items by 250."}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["get_order_status"]}
+tool_call {"id": "call_0", "name": "get_order_status", "arguments": "{\"order_id\":\"A100\",\"detail\":\"full\"}", "outcome": {"ok": true, "result": {"status": "shipped", "items": 3}}, "latency_ms": 0.14}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["calculate"]}
+tool_call {"id": "call_0", "name": "calculate", "arguments": "{\"operation\":\"multiply\",\"a\":3,\"b\":250}", "outcome": {"ok": true, "result": {"result": 750}}, "latency_ms": 0.15}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "stop", "tool_calls": []}
+final_answer {"hop": 3, "content": "Order A100 has 3 items; 3 x 250 = 750."}
+
+[task2] ANSWER: Order A100 has 3 items; 3 x 250 = 750.
+[task2] trace: traces/offline/task2.json
+
+user {"content": "At the same time: weather in Delhi (c), weather in Mumbai (f), and 12 times 8."}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["get_weather", "get_weather", "calculate"]}
+tool_call {"id": "call_0", "name": "get_weather", "arguments": "{\"city\":\"Delhi\",\"unit\":\"c\"}", "outcome": {"ok": true, "result": {"city": "Delhi", "temperature": 19, "unit": "c"}}, "latency_ms": 0.12}
+tool_call {"id": "call_2", "name": "calculate", "arguments": "{\"operation\":\"multiply\",\"a\":12,\"b\":8}", "outcome": {"ok": true, "result": {"result": 96}}, "latency_ms": 0.08}
+tool_call {"id": "call_1", "name": "get_weather", "arguments": "{\"city\":\"Mumbai\",\"unit\":\"f\"}", "outcome": {"ok": true, "result": {"city": "Mumbai", "temperature": 84.2, "unit": "f"}}, "latency_ms": 0.05}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "stop", "tool_calls": []}
+final_answer {"hop": 2, "content": "Delhi 19 C, Mumbai 84.2 F, 12 x 8 = 96."}
+
+[task3] ANSWER: Delhi 19 C, Mumbai 84.2 F, 12 x 8 = 96.
+[task3] trace: traces/offline/task3.json
+
+tool_call {"name": "delete_database", "arguments": "{}", "outcome": {"ok": false, "error": {"type": "unknown_tool", "message": "'delete_database' does not exist. Available: ['calculate', 'get_order_status', 'get_weather']"}}}
+delete_database {}
+  -> {"ok": false, "error": {"type": "unknown_tool", "message": "'delete_database' does not exist. Available: ['calculate', 'get_order_status', 'get_weather']"}}
+tool_call {"name": "get_weather", "arguments": "{\"city\":\"Bhopal\",\"unit\":\"kelvin\"}", "outcome": {"ok": false, "error": {"type": "bad_arguments", "message": "'kelvin' is not one of ['c', 'f']"}}}
+get_weather {"city":"Bhopal","unit":"kelvin"}
+  -> {"ok": false, "error": {"type": "bad_arguments", "message": "'kelvin' is not one of ['c', 'f']"}}
+tool_call {"name": "get_weather", "arguments": "{not json", "outcome": {"ok": false, "error": {"type": "bad_arguments", "message": "arguments are not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}}
+get_weather {not json
+  -> {"ok": false, "error": {"type": "bad_arguments", "message": "arguments are not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+tool_call {"name": "calculate", "arguments": "{\"operation\":\"divide\",\"a\":1,\"b\":0}", "outcome": {"ok": false, "error": {"type": "tool_exception", "message": "ZeroDivisionError: division by zero"}}}
+calculate {"operation":"divide","a":1,"b":0}
+  -> {"ok": false, "error": {"type": "tool_exception", "message": "ZeroDivisionError: division by zero"}}
+user {"content": "Guardrail check"}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["get_weather"]}
+tool_call {"id": "call_0", "name": "get_weather", "arguments": "{\"city\":\"Bhopal\",\"unit\":\"c\"}", "outcome": {"ok": true, "result": {"city": "Bhopal", "temperature": 24, "unit": "c"}}, "latency_ms": 0.09}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "tool_calls", "tool_calls": ["get_weather"]}
+tool_call {"id": "call_0", "name": "get_weather", "arguments": "{\"city\":\"Bhopal\",\"unit\":\"c\"}", "outcome": {"ok": true, "result": {"city": "Bhopal", "temperature": 24, "unit": "c"}}, "latency_ms": 0.1}
+step_limit {"max_hops": 2}
+
+[step_limit] Stopped: hop limit reached.
+user {"content": "Guardrail check"}
+timeout {"attempt": 1, "error": "APITimeoutError", "latency_ms": 502}
+retry {"next_attempt": 2, "backoff_s": 0.1}
+timeout {"attempt": 2, "error": "APITimeoutError", "latency_ms": 503}
+retry {"next_attempt": 3, "backoff_s": 0.2}
+timeout {"attempt": 3, "error": "APITimeoutError", "latency_ms": 504}
+api_failed {"error": "APITimeoutError", "message": "Request timed out."}
+
+[timeout] The model service failed (APITimeoutError). Please try again.
+user {"content": "Guardrail check"}
+transient_error {"attempt": 1, "error": "InternalServerError", "latency_ms": 3}
+retry {"next_attempt": 2, "backoff_s": 0.1}
+transient_error {"attempt": 2, "error": "RateLimitError", "latency_ms": 3}
+retry {"next_attempt": 3, "backoff_s": 0.2}
+model_call {"attempt": 3, "model": "stand-in", "latency_ms": 3, "input_tokens": 50, "output_tokens": 10, "finish_reason": "stop", "tool_calls": []}
+final_answer {"hop": 1, "content": "Recovered after retries."}
+
+[retry] Recovered after retries.
+user {"content": "Guardrail check"}
+budget_rejected {"used": 0, "needed": 783, "budget": 100}
+
+[token_budget] Rejected: token budget exceeded.
+user {"content": "Guardrail check"}
+model_call {"attempt": 1, "model": "stand-in", "latency_ms": 2, "input_tokens": 50, "output_tokens": 10, "finish_reason": "stop", "tool_calls": []}
+quarantined {"reason": "empty answer", "raw": ""}
+
+[quarantine] The model's answer failed validation and was withheld.
+
+| Task | Mode | Model calls | Tool calls | Tool success | Model latency ms | Tokens in/out | Est. USD |
+|---|---|---|---|---|---|---|---|
+| task1 | offline-scripted | 2 | 1 | 1/1 | 25 | 100/20 | - |
+| task2 | offline-scripted | 3 | 2 | 2/2 | 6 | 150/30 | - |
+| task3 | offline-scripted | 2 | 3 | 3/3 | 4 | 100/20 | - |
+| task4 | fault-injection | 0 | 4 | 0/4 | 0 | 0/0 | - |

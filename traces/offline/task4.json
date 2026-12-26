@@ -1,0 +1,58 @@
+{
+  "name": "task4",
+  "mode": "fault-injection",
+  "events": [
+    {
+      "time": "2026-12-26T12:00:44.569+00:00",
+      "event": "tool_call",
+      "name": "delete_database",
+      "arguments": "{}",
+      "outcome": {
+        "ok": false,
+        "error": {
+          "type": "unknown_tool",
+          "message": "'delete_database' does not exist. Available: ['calculate', 'get_order_status', 'get_weather']"
+        }
+      }
+    },
+    {
+      "time": "2026-12-26T12:00:44.570+00:00",
+      "event": "tool_call",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Bhopal\",\"unit\":\"kelvin\"}",
+      "outcome": {
+        "ok": false,
+        "error": {
+          "type": "bad_arguments",
+          "message": "'kelvin' is not one of ['c', 'f']"
+        }
+      }
+    },
+    {
+      "time": "2026-12-26T12:00:44.570+00:00",
+      "event": "tool_call",
+      "name": "get_weather",
+      "arguments": "{not json",
+      "outcome": {
+        "ok": false,
+        "error": {
+          "type": "bad_arguments",
+          "message": "arguments are not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      }
+    },
+    {
+      "time": "2026-12-26T12:00:44.570+00:00",
+      "event": "tool_call",
+      "name": "calculate",
+      "arguments": "{\"operation\":\"divide\",\"a\":1,\"b\":0}",
+      "outcome": {
+        "ok": false,
+        "error": {
+          "type": "tool_exception",
+          "message": "ZeroDivisionError: division by zero"
+        }
+      }
+    }
+  ]
+}

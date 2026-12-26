@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/function-calling
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 23 items
+
+tests/test_task1_schemas.py::test_three_strict_schemas_with_required_and_enum PASSED [  4%]
+tests/test_task1_schemas.py::test_schema_rejects_invalid_arguments[args0] PASSED [  8%]
+tests/test_task1_schemas.py::test_schema_rejects_invalid_arguments[args1] PASSED [ 13%]
+tests/test_task1_schemas.py::test_schema_rejects_invalid_arguments[args2] PASSED [ 17%]
+tests/test_task2_loop.py::test_loop_executes_tool_and_returns_answer PASSED [ 21%]
+tests/test_task2_loop.py::test_step_limit PASSED                         [ 26%]
+tests/test_task2_loop.py::test_retry_then_success PASSED                 [ 30%]
+tests/test_task2_loop.py::test_timeout_fires_and_fails_gracefully PASSED [ 34%]
+tests/test_task2_loop.py::test_non_transient_error_is_not_retried PASSED [ 39%]
+tests/test_task2_loop.py::test_token_budget_refuses_before_calling PASSED [ 43%]
+tests/test_task2_loop.py::test_invalid_answers_are_quarantined PASSED    [ 47%]
+tests/test_task2_loop.py::test_empty_question_rejected PASSED            [ 52%]
+tests/test_task3_parallel.py::test_all_calls_answered_in_order PASSED    [ 56%]
+tests/test_task3_parallel.py::test_one_failure_does_not_stop_the_others PASSED [ 60%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[delete_database-{}-unknown_tool] PASSED [ 65%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[get_weather-{not json-bad_arguments] PASSED [ 69%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[get_weather-None-bad_arguments] PASSED [ 73%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[get_weather-[]-bad_arguments] PASSED [ 78%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[get_weather-{"city":"Bhopal","unit":"kelvin"}-bad_arguments] PASSED [ 82%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[calculate-{"operation":"add","a":"1","b":2}-bad_arguments] PASSED [ 86%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[calculate-{"operation":"divide","a":1,"b":0}-tool_exception] PASSED [ 91%]
+tests/test_task4_errors.py::test_error_is_structured_not_a_traceback[get_order_status-{"order_id":"Z9","detail":"full"}-tool_exception] PASSED [ 95%]
+tests/test_task4_errors.py::test_success_case PASSED                     [100%]
+
+============================== 23 passed in 6.26s ==============================
